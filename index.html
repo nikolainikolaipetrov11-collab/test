@@ -7,15 +7,15 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f5f7fb;
-      --panel: #ffffff;
+      --bg: #eef7ff;
+      --panel: rgba(255, 255, 255, 0.82);
       --text: #172033;
       --muted: #687389;
       --line: #dde4ef;
       --primary: #2364d2;
       --primary-dark: #174a9f;
       --success: #0f8a5f;
-      --shadow: 0 18px 45px rgba(23, 32, 51, 0.12);
+      --shadow: 0 22px 60px rgba(42, 83, 137, 0.16);
     }
 
     * {
@@ -28,11 +28,27 @@
       font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top left, rgba(35, 100, 210, 0.14), transparent 34rem),
-        linear-gradient(135deg, #f5f7fb 0%, #eef3fa 100%);
+        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.24), transparent 25rem),
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.2), transparent 28rem),
+        radial-gradient(circle at 50% 92%, rgba(252, 211, 77, 0.2), transparent 30rem),
+        linear-gradient(135deg, #eef7ff 0%, #f7fbff 44%, #eaf7f4 100%);
       display: grid;
       place-items: center;
       padding: 28px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(35, 100, 210, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 100, 210, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 72%);
     }
 
     main {
@@ -41,13 +57,16 @@
       grid-template-columns: 1fr 1.1fr;
       gap: 22px;
       align-items: stretch;
+      position: relative;
+      z-index: 1;
     }
 
     .panel {
       background: var(--panel);
-      border: 1px solid rgba(221, 228, 239, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       border-radius: 8px;
       box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
     }
 
     .form-panel {
