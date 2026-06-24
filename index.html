@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>年龄查询</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #687389;
+      --line: #dde4ef;
+      --primary: #2364d2;
+      --primary-dark: #174a9f;
+      --success: #0f8a5f;
+      --shadow: 0 18px 45px rgba(23, 32, 51, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(35, 100, 210, 0.14), transparent 34rem),
+        linear-gradient(135deg, #f5f7fb 0%, #eef3fa 100%);
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    main {
+      width: min(920px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(221, 228, 239, 0.8);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-panel {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0 0 30px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #2f3b52;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      font: inherit;
+      background: #fbfcff;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(35, 100, 210, 0.14);
+    }
+
+    button {
+      min-height: 48px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 6px;
+      color: #fff;
+      background: var(--primary);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .hint {
+      min-height: 22px;
+      margin: 12px 0 0;
+      color: #b24040;
+      font-size: 14px;
+    }
+
+    .results {
+      padding: 24px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 18px;
+    }
+
+    .age-hero {
+      padding: 22px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, #2364d2 0%, #0f8a5f 100%);
+    }
+
+    .age-hero span {
+      display: block;
+      opacity: 0.86;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .age-hero strong {
+      display: block;
+      font-size: clamp(32px, 7vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric {
+      min-height: 118px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .metric strong {
+      margin-top: 14px;
+      color: var(--text);
+      font-size: 24px;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .metric.highlight strong {
+      color: var(--success);
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 18px;
+        place-items: start center;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .form-panel,
+      .results {
+        padding: 20px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel form-panel" aria-labelledby="page-title">
+      <h1 id="page-title">年龄查询</h1>
+      <p class="subtitle">选择出生日期，立即计算当前周岁、已出生天数，以及距离下次生日还有多久。</p>
+
+      <form id="age-form">
+        <label for="birthday">出生日期</label>
+        <div class="row">
+          <input id="birthday" name="birthday" type="date" required>
+          <button type="submit">查询年龄</button>
+        </div>
+        <p class="hint" id="message" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel results" aria-live="polite">
+      <div class="age-hero">
+        <span>当前年龄</span>
+        <strong id="age-main">请选择日期</strong>
+      </div>
+
+      <div class="grid">
+        <div class="metric">
+          <span>精确年龄</span>
+          <strong id="age-detail">--</strong>
+        </div>
+        <div class="metric highlight">
+          <span>距离下次生日</span>
+          <strong id="next-birthday">--</strong>
+        </div>
+        <div class="metric">
+          <span>已出生天数</span>
+          <strong id="total-days">--</strong>
+        </div>
+        <div class="metric">
+          <span>出生星期</span>
+          <strong id="weekday">--</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector("#age-form");
+    const birthdayInput = document.querySelector("#birthday");
+    const message = document.querySelector("#message");
+    const ageMain = document.querySelector("#age-main");
+    const ageDetail = document.querySelector("#age-detail");
+    const nextBirthday = document.querySelector("#next-birthday");
+    const totalDays = document.querySelector("#total-days");
+    const weekday = document.querySelector("#weekday");
+
+    const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+    birthdayInput.max = formatDate(new Date());
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      calculateAge();
+    });
+
+    birthdayInput.addEventListener("change", calculateAge);
+
+    function calculateAge() {
+      message.textContent = "";
+
+      if (!birthdayInput.value) {
+        resetResults("请选择日期");
+        return;
+      }
+
+      const birthDate = parseDate(birthdayInput.value);
+      const today = startOfDay(new Date());
+
+      if (birthDate > today) {
+        message.textContent = "出生日期不能晚于今天。";
+        resetResults("日期有误");
+        return;
+      }
+
+      const ageParts = getAgeParts(birthDate, today);
+      const daysAlive = Math.floor((today - birthDate) / 86400000);
+      const daysToBirthday = getDaysToNextBirthday(birthDate, today);
+
+      ageMain.textContent = `${ageParts.years} 岁`;
+      ageDetail.textContent = `${ageParts.years} 年 ${ageParts.months} 个月 ${ageParts.days} 天`;
+      nextBirthday.textContent = daysToBirthday === 0 ? "今天生日" : `${daysToBirthday} 天`;
+      totalDays.textContent = `${daysAlive.toLocaleString("zh-CN")} 天`;
+      weekday.textContent = weekdays[birthDate.getDay()];
+    }
+
+    function getAgeParts(fromDate, toDate) {
+      let years = toDate.getFullYear() - fromDate.getFullYear();
+      let months = toDate.getMonth() - fromDate.getMonth();
+      let days = toDate.getDate() - fromDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        days += new Date(toDate.getFullYear(), toDate.getMonth(), 0).getDate();
+      }
+
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      return { years, months, days };
+    }
+
+    function getDaysToNextBirthday(birthDate, today) {
+      const month = birthDate.getMonth();
+      const date = birthDate.getDate();
+      let next = new Date(today.getFullYear(), month, date);
+
+      if (month === 1 && date === 29 && !isLeapYear(today.getFullYear())) {
+        next = new Date(today.getFullYear(), 1, 28);
+      }
+
+      if (next < today) {
+        const nextYear = today.getFullYear() + 1;
+        next = month === 1 && date === 29 && !isLeapYear(nextYear)
+          ? new Date(nextYear, 1, 28)
+          : new Date(nextYear, month, date);
+      }
+
+      return Math.floor((next - today) / 86400000);
+    }
+
+    function parseDate(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function formatDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function startOfDay(date) {
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    }
+
+    function resetResults(title) {
+      ageMain.textContent = title;
+      ageDetail.textContent = "--";
+      nextBirthday.textContent = "--";
+      totalDays.textContent = "--";
+      weekday.textContent = "--";
+    }
+  </script>
+</body>
+</html>
